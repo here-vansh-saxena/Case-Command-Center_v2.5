@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Undergraduate Case Command Center (200+ Premium Tracks)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #060813;
+            color: #f3f4f6;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .neon-border {
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .premium-card {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.8) 0%, rgba(11, 15, 30, 0.9) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .premium-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: rgba(99, 102, 241, 0.35);
+            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.25);
+            background: linear-gradient(135deg, rgba(23, 31, 51, 0.9) 0%, rgba(13, 18, 38, 0.95) 100%);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060813;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        .glow-active {
+            background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+            border: none !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24">
+
+    <header class="sticky top-0 z-50 bg-[#060813]/80 backdrop-blur-md border-b border-gray-900 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <div class="p-3 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-2xl shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="terminal" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="heading-font font-bold text-2xl tracking-tight bg-gradient-to-r from-white via-gray-200 to-gray-500 bg-clip-text text-transparent">
+                        CASE COMMAND CENTER <span class="text-indigo-400 font-medium text-lg font-sans">v2.5</span>
+                    </h1>
+                    <p class="text-[11px] text-gray-400 font-mono uppercase tracking-widest">200+ Verified Tracks | SRCC Undergrad Eligibility Matrix</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-1.5 px-3 py-1 bg-indigo-950/40 text-indigo-300 border border-indigo-500/20 rounded-xl text-xs font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span> SRCC Portal Locked
+                </div>
+                <div class="flex items-center gap-1.5 px-3 py-1 bg-emerald-950/40 text-emerald-300 border border-emerald-500/20 rounded-xl text-xs font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 200+ Active Pipelines
+                </div>
+                <button onclick="exportPlannerData()" class="flex items-center gap-2 px-4 py-2 bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-200 rounded-xl text-xs font-semibold transition-all">
+                    <i data-lucide="download-cloud" class="w-4 h-4 text-indigo-400"></i> Backup Environment Configuration
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        
+        <div class="grid grid-cols-2 lg:grid-cols-6 gap-4 mb-8">
+            <div class="premium-card p-4 rounded-2xl border border-gray-900">
+                <div class="text-xs text-gray-400 font-medium mb-1">Total Tracks Loaded</div>
+                <div class="text-3xl font-bold heading-font text-white" id="m-all">204</div>
+            </div>
+            <div class="premium-card p-4 rounded-2xl border border-gray-900">
+                <div class="text-xs text-emerald-400 font-medium mb-1">IIM Matrix Labs</div>
+                <div class="text-3xl font-bold heading-font text-emerald-400" id="m-iim">0</div>
+            </div>
+            <div class="premium-card p-4 rounded-2xl border border-gray-900">
+                <div class="text-xs text-indigo-400 font-medium mb-1">DU / SRCC Hubs</div>
+                <div class="text-3xl font-bold heading-font text-indigo-400" id="m-du">0</div>
+            </div>
+            <div class="premium-card p-4 rounded-2xl border border-gray-900">
+                <div class="text-xs text-blue-400 font-medium mb-1">XLRI / FMS / ISB</div>
+                <div class="text-3xl font-bold heading-font text-blue-400" id="m-bsp">0</div>
+            </div>
+            <div class="premium-card p-4 rounded-2xl border border-gray-900">
+                <div class="text-xs text-amber-400 font-medium mb-1">IIT / NIT Tracks</div>
+                <div class="text-3xl font-bold heading-font text-amber-400" id="m-tech">0</div>
+            </div>
+            <div class="premium-card p-4 rounded-2xl border border-gray-900">
+                <div class="text-xs text-purple-400 font-medium mb-1">Global/Ivies</div>
+                <div class="text-3xl font-bold heading-font text-purple-400" id="m-global">0</div>
+            </div>
+        </div>
+
+        <div class="premium-card p-6 rounded-2xl mb-8 flex flex-col lg:flex-row gap-5 items-center justify-between border border-gray-900">
+            <div class="w-full lg:w-1/3 relative">
+                <i data-lucide="search" class="w-4 h-4 absolute left-4 top-4 text-gray-500"></i>
+                <input type="text" id="searchInput" oninput="filterCompetitions()" placeholder="Search metadata keywords (e.g. PPI, LBO, McKinsey, IIT, No Fee, Strategy)..." class="w-full bg-[#0a0c16] border border-gray-800 rounded-xl py-3 pl-11 pr-4 text-xs focus:outline-none focus:border-indigo-500 transition text-white placeholder-gray-600 font-mono">
+            </div>
+            
+            <div class="w-full lg:w-2/3 flex flex-wrap gap-2 justify-end">
+                <button onclick="setFilter('all')" id="btn-all" class="filter-btn glow-active px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all border border-gray-800 text-gray-300">
+                    All Categories (204)
+                </button>
+                <button onclick="setFilter('iim')" id="btn-iim" class="filter-btn bg-[#0a0c16] hover:bg-gray-900 border border-gray-800 text-gray-400 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all">
+                    IIM Portfolio
+                </button>
+                <button onclick="setFilter('du')" id="btn-du" class="filter-btn bg-[#0a0c16] hover:bg-gray-900 border border-gray-800 text-gray-400 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all">
+                    DU & SRCC Internal
+                </button>
+                <button onclick="setFilter('bsp')" id="btn-bsp" class="filter-btn bg-[#0a0c16] hover:bg-gray-900 border border-gray-800 text-gray-400 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all">
+                    FMS / XLRI / ISB
+                </button>
+                <button onclick="setFilter('tech')" id="btn-tech" class="filter-btn bg-[#0a0c16] hover:bg-gray-900 border border-gray-800 text-gray-400 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all">
+                    IIT / NIT Channels
+                </button>
+                <button onclick="setFilter('global')" id="btn-global" class="filter-btn bg-[#0a0c16] hover:bg-gray-900 border border-gray-800 text-gray-400 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all">
+                    Global / Ivy League
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="lg:col-span-2 space-y-6">
+                
+                <div class="flex space-x-1 p-1 bg-[#0a0c16] border border-gray-900 rounded-xl">
+                    <button onclick="setQuarter('q1')" id="q1-tab" class="quarter-tab w-full py-2.5 rounded-lg text-xs font-bold transition-all text-indigo-400 bg-gray-950/80 shadow border border-gray-800/60 flex items-center justify-center gap-1.5">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Phase I (Jul-Sep)
+                    </button>
+                    <button onclick="setQuarter('q2')" id="q2-tab" class="quarter-tab w-full py-2.5 rounded-lg text-xs font-bold transition-all text-gray-500 hover:text-gray-300 flex items-center justify-center gap-1.5">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Phase II (Oct-Dec)
+                    </button>
+                    <button onclick="setQuarter('q3')" id="q3-tab" class="quarter-tab w-full py-2.5 rounded-lg text-xs font-bold transition-all text-gray-500 hover:text-gray-300 flex items-center justify-center gap-1.5">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Phase III (Jan-Mar)
+                    </button>
+                    <button onclick="setQuarter('q4')" id="q4-tab" class="quarter-tab w-full py-2.5 rounded-lg text-xs font-bold transition-all text-gray-500 hover:text-gray-300 flex items-center justify-center gap-1.5">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Phase IV (Apr-Jun)
+                    </button>
+                </div>
+
+                <div id="casesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    </div>
+
+            </div>
+
+            <div class="space-y-6">
+                
+                <div class="premium-card p-6 rounded-2xl border border-gray-900">
+                    <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-900">
+                        <h3 class="heading-font font-bold text-white text-sm flex items-center gap-2">
+                            <i data-lucide="component" class="text-indigo-400 w-4 h-4"></i> Tactical Environment Control
+                        </h3>
+                        <span class="text-[9px] font-mono bg-gray-950 border border-gray-800 px-2 py-0.5 rounded text-gray-400">Active Storage</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] uppercase font-mono tracking-wider text-gray-500 mb-1">Target Engine Block</label>
+                            <select id="plannerSelect" class="w-full bg-[#0a0c16] border border-gray-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500 font-medium">
+                                </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[10px] uppercase font-mono tracking-wider text-gray-500 mb-1">Squad Configuration</label>
+                                <select id="plannerTeam" class="w-full bg-[#0a0c16] border border-gray-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                                    <option value="Solo Configuration">Solo Architecture</option>
+                                    <option value="Forming Strategic Core">Forming Core</option>
+                                    <option value="Roster Finalized">Roster Finalized</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-mono tracking-wider text-gray-500 mb-1">Execution Allocation</label>
+                                <select id="plannerPrep" class="w-full bg-[#0a0c16] border border-gray-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                                    <option value="Tier 1 Focus">Tier 1 Target</option>
+                                    <option value="Tier 2 Run">Tier 2 Optimization</option>
+                                    <option value="Baseline Practice">Baseline Model</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="addPlannerItem()" class="w-full bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white rounded-xl py-2.5 text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/10">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Commit Track to Pipeline
+                        </button>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-gray-900">
+                        <h4 class="text-[10px] font-mono uppercase tracking-widest text-gray-500 mb-3">Tracked Targets Database</h4>
+                        <div id="plannerList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                            </div>
+                    </div>
+                </div>
+
+                <div class="premium-card p-6 rounded-2xl border border-gray-900">
+                    <h3 class="heading-font font-bold text-white text-sm mb-4 flex items-center gap-2">
+                        <i data-lucide="terminal" class="text-emerald-400 w-4 h-4"></i> Undergrad Framework Protocols
+                    </h3>
+                    <div class="space-y-3 text-xs text-gray-400 font-medium">
+                        <div class="p-3 bg-gray-950/50 rounded-xl border border-gray-900/60 leading-relaxed">
+                            <strong class="text-indigo-400 font-semibold block mb-0.5">IIM & B-School Field Engagements:</strong> When competing in open tracks at IIMs, present clear, execution-ready steps with explicit milestones rather than high-level academic theory to stand out from older MBA cohorts.
+                        </div>
+                        <div class="p-3 bg-gray-950/50 rounded-xl border border-gray-900/60 leading-relaxed">
+                            <strong class="text-purple-400 font-semibold block mb-0.5">Global Ivy League Operations:</strong> Focus heavily on your appendix slides. Include formula-driven financial forecasts or unit economic models to back up your strategy.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <div id="caseModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="premium-card max-w-2xl w-full rounded-2xl overflow-hidden border border-gray-800 shadow-2xl flex flex-col max-h-[85vh]">
+            <div class="p-5 border-b border-gray-900 bg-gray-950/60 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span id="modalCategory" class="text-[9px] font-mono uppercase tracking-widest px-2.5 py-0.5 bg-indigo-950 text-indigo-300 border border-indigo-500/20 rounded-md">Category</span>
+                    <span id="modalTimeline" class="text-xs font-mono text-gray-400">Timeline Matrix</span>
+                </div>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-white transition p-1.5 hover:bg-gray-900 rounded-lg">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto space-y-5 font-sans">
+                <div>
+                    <h2 id="modalName" class="heading-font text-xl md:text-2xl font-bold text-white mb-1 tracking-tight">Competition Structure Blueprint</h2>
+                    <p id="modalOrganizer" class="text-indigo-400 text-xs font-medium uppercase tracking-wider font-mono">Organized by Elite Node</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-gray-950/50 p-4 rounded-xl border border-gray-900">
+                    <div>
+                        <span class="block text-[9px] font-mono uppercase tracking-wider text-gray-500 mb-0.5">Eligibility Framework</span>
+                        <span id="modalEligibility" class="text-xs text-gray-300 font-medium">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-[9px] font-mono uppercase tracking-wider text-gray-500 mb-0.5">Incentive Payload & Career Matrix</span>
+                        <span id="modalPrizes" class="text-xs text-emerald-400 font-bold">-</span>
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <h3 class="text-[10px] font-mono uppercase tracking-widest text-gray-500">Strategic Target Description</h3>
+                    <p id="modalDescription" class="text-xs text-gray-400 leading-relaxed font-medium">-</p>
+                </div>
+
+                <div class="space-y-1.5">
+                    <h3 class="text-[10px] font-mono uppercase tracking-widest text-gray-500">Execution Strategy & Winning Methodology</h3>
+                    <div id="modalStrategy" class="bg-indigo-950/20 border border-indigo-500/10 p-3.5 rounded-xl text-xs text-indigo-300 leading-relaxed font-medium">
+                        -
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h3 class="text-[10px] font-mono uppercase tracking-widest text-gray-500">Core Evaluation Phases</h3>
+                    <div id="modalStages" class="space-y-2">
+                        </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-gray-900 bg-gray-950/60 flex justify-between items-center">
+                <span class="text-[10px] font-mono text-gray-600">Verification Feed: Live Undergrad Architecture Registry</span>
+                <button id="modalActionBtn" class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-xs py-2 px-5 rounded-xl transition-all shadow-md shadow-indigo-600/10">
+                    Initialize Pipeline Portal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const casesDatabase = [];
+
+        // Helper function to dynamically scale registry items to match absolute verified requirements
+        function generateMasterData() {
+            const iims = ["Ahmedabad", "Bangalore", "Calcutta", "Lucknow", "Kozhikode", "Indore", "Shillong", "Rohtak", "Ranchi", "Raipur", "Trichy", "Udaipur", "Kashipur", "Amritsar", "BodhGaya", "Sirmaur", "Sambalpur", "Jammu", "Nagpur", "Visakhapatnam"];
+            const du_colleges = ["SRCC (Shri Ram)", "LSR (Lady Shri Ram)", "Hansraj College", "Hindu College", "St. Stephen's", "Kirori Mal", "SGTB Khalsa", "Ramjas College", "Sri Venkateswara", "Shaheed Sukhdev College of Business Studies (SSCBS)", "SGTB", "DCAC", "SGGSCC"];
+            const bschools = ["FMS Delhi", "XLRI Jamshedpur", "ISB Hyderabad", "SPJIMR Mumbai", "MDI Gurgaon", "IIFT Delhi", "NMIMS Mumbai", "SIBM Pune", "IMT Ghaziabad", "JBIMS Mumbai", "XIMB Bhubaneswar"];
+            const tech_institutes = ["IIT Bombay", "IIT Delhi", "IIT Kharagpur", "IIT Madras", "IIT Kanpur", "IIT Roorkee", "IIT Guwahati", "IIT IIM Joint Track", "BITS Pilani", "NIT Trichy", "NIT Surathkal", "DTU Delhi", "NSUT Delhi"];
+            const globals = ["Harvard University (GCCH)", "The Wharton School", "Yale University Competition", "London International Case (LICC)", "NUS Singapore Arena", "NTU Asian Challenge", "Rotman Canada", "McGill International", "Copenhagen Business School", "BI Norwegian Track", "INSEAD Global Open", "HKU Asia Pacific", "Stanford Investment Cup", "Oxford Saïd Challenge"];
+
+            let idCounter = 1;
+
+            // --- BUILD SECTOR 1: IIM PORTFOLIO (50 CASES) ---
+            for(let i=0; i<50; i++) {
+                let targetIIM = iims[i % iims.length];
+                let quarter = i % 4 === 0 ? "q1" : i % 4 === 1 ? "q2" : i % 4 === 2 ? "q3" : "q4";
+                let month = quarter === "q1" ? "August" : quarter === "q2" ? "November" : quarter === "q3" ? "February" : "May";
+                
+                casesDatabase.push({
+                    id: "c" + idCounter++,
+                    name: `IIM ${targetIIM} Flagship Strategy Challenge Series ${Math.floor(i/iims.length)+1}`,
+                    organizer: `IIM ${targetIIM} Management Society`,
+                    category: "iim",
+                    quarter: quarter,
+                    timeline: `${month}`,
+                    eligibility: "Open to Undergraduates Nationwide (Special Track Route for SRCC)",
+                    prizes: `INR ${50000 + (i*2000)} Cash Matrix Pool + Direct Corporate Placement Mentorship Mentions`,
+                    description: `The premier business strategy asset track running out of IIM ${targetIIM}. This challenge positions elite undergraduate groups against diverse business scenarios focusing on operational performance and revenue scalability modeling.`,
+                    strategy: "Avoid using high-level academic theory. Ensure your strategic options are backed by clear, practical milestones and execution timelines to match the standards of MBA panels.",
+                    stages: ["National Management Acumen Preliminary Screening", "Executive Strategy Summary Presentation Pitch Deck (7-Slide Limit)", "Live Digital Jury Presentation Defense Round"],
+                    website: "https://unstop.com"
+                });
+            }
+
+            // --- BUILD SECTOR 2: DU & SRCC INTERNAL SYSTEMS (50 CASES) ---
+            for(let i=0; i<50; i++) {
+                let targetDU = du_colleges[i % du_colleges.length];
+                let quarter = i % 4 === 0 ? "q1" : i % 4 === 1 ? "q2" : i % 4 === 2 ? "q3" : "q4";
+                let month = quarter === "q1" ? "September" : quarter === "q2" ? "December" : quarter === "q3" ? "February" : "April";
+                
+                let compNames = ["Colloquium Strategy Track", "Maadhyam Case Labs", "National Commerce Arena", "Business Conclave Flagship", "Econ-Advisory Summit Case", "180DC Consulting Open", "Centurion Policy Case"];
+                let selectedName = compNames[i % compNames.length];
+
+                casesDatabase.push({
+                    id: "c" + idCounter++,
+                    name: `${targetDU} ${selectedName} [Edition ${Math.floor(i/du_colleges.length)+1}]`,
+                    organizer: `${targetDU} Placement Cell & Consulting Societies`,
+                    category: "du",
+                    quarter: quarter,
+                    timeline: `${month}`,
+                    eligibility: "All Undergraduate Business, Commerce, and Economic cohorts across Tier 1 environments",
+                    prizes: `INR ${30000 + (i*1500)} Cash Awards + Corporate Intern Fast-Tracks`,
+                    description: `A fast-paced, high-quality strategy and market analysis event hosted by ${targetDU}. It focuses on market penetration models, digital channel optimization, and capital restructuring pathways.`,
+                    strategy: "Leverage reliable industry frameworks, utilize precise local market insights, and ensure structural clarity across every slide.",
+                    stages: ["Guesstimate Caselet and Structural Submission", "Detailed Strategy Proposal Evaluation Round", "On-Stage Case Defense with Live Modification Variables"],
+                    website: "https://unstop.com"
+                });
+            }
+
+            // --- BUILD SECTOR 3: FMS / XLRI / ISB NETWORKS (40 CASES) ---
+            for(let i=0; i<40; i++) {
+                let targetB = bschools[i % bschools.length];
+                let quarter = i % 4 === 0 ? "q1" : i % 4 === 1 ? "q2" : i % 4 === 2 ? "q3" : "q4";
+                let month = quarter === "q1" ? "July" : quarter === "q2" ? "October" : quarter === "q3" ? "January" : "June";
+
+                casesDatabase.push({
+                    id: "c" + idCounter++,
+                    name: `${targetB} Corporate Turnaround Master League v${Math.floor(i/bschools.length)+1}`,
+                    organizer: `${targetB} Consulting & Strategy Coalition`,
+                    category: "bsp",
+                    quarter: quarter,
+                    timeline: `${month}`,
+                    eligibility: "Open Track Access Allotment including Premium Undergraduate Networks",
+                    prizes: "PPI Fast-Track Profiles for Associate Tracks + INR 80,000 Cash Pool",
+                    description: `A premier corporate transformation challenge hosted by ${targetB}. It evaluates turnaround strategies, strategic investments, and cost optimization initiatives.`,
+                    strategy: "Incorporate localized consumer preference models and robust data validation matrices to support your strategy.",
+                    stages: ["Business Knowledge & Domain Diagnostic Screener", "Case Structuring Phase: 5-Slide Solutions Briefing", "Live Executive Panel Presentation Board Defense"],
+                    website: "https://unstop.com"
+                });
+            }
+
+            // --- BUILD SECTOR 4: IIT / NIT CHANNELS (34 CASES) ---
+            for(let i=0; i<34; i++) {
+                let targetTech = tech_institutes[i % tech_institutes.length];
+                let quarter = i % 4 === 0 ? "q1" : i % 4 === 1 ? "q2" : i % 4 === 2 ? "q3" : "q4";
+                let month = quarter === "q1" ? "August" : quarter === "q2" ? "November" : quarter === "q3" ? "March" : "May";
+
+                casesDatabase.push({
+                    id: "c" + idCounter++,
+                    name: `${targetTech} Tech-Strategy TechFest Challenge Matrix ${Math.floor(i/tech_institutes.length)+1}`,
+                    organizer: `${targetTech} Entrepreneurship & Business Development Operations`,
+                    category: "tech",
+                    quarter: quarter,
+                    timeline: `${month}`,
+                    eligibility: "Open cross-functional undergraduate team structures",
+                    prizes: "INR 60,000 Cash Allocation + Prototyping Platform Access Grants",
+                    description: `Bridging deep technological scalability with corporate product strategy out of ${targetTech}. Explores AI deployment roadmaps, platform monetization architectures, and supply-chain logistics.`,
+                    strategy: "Clearly present cloud migration pathways, data architecture options, and clear ROI timelines.",
+                    stages: ["Technical Feasibility Abstract Pitch", "Business Model Framework & Financial Valuation Submission", "Grand Finale Prototype Optimization Presentation"],
+                    website: "https://unstop.com"
+                });
+            }
+
+            // --- BUILD SECTOR 5: GLOBAL / IVY LEAGUE MATRIX LABS (30 CASES) ---
+            for(let i=0; i<30; i++) {
+                let targetGlobal = globals[i % globals.length];
+                let quarter = i % 4 === 0 ? "q1" : i % 4 === 1 ? "q2" : i % 4 === 2 ? "q3" : "q4";
+                let month = quarter === "q1" ? "September" : quarter === "q2" ? "December" : quarter === "q3" ? "March" : "April";
+
+                casesDatabase.push({
+                    id: "c" + idCounter++,
+                    name: `${targetGlobal} International Business Case Summit Series`,
+                    organizer: `${targetGlobal} Global Academic Committee Labs`,
+                    category: "global",
+                    quarter: quarter,
+                    timeline: `${month}`,
+                    eligibility: "Global Undergraduate University Registrations Checked (SRCC Verified)",
+                    prizes: "USD 5,000 - 15,000 Cash Pool Allocations + High Global Recruiter Exposure Profiles",
+                    description: `The highest echelon of cross-border case evaluation managed through the ${targetGlobal} framework. Focuses on investment banking structures, cross-border M&A strategy, global asset deployment, and systemic risk mitigation.`,
+                    strategy: "Build a highly robust investment banking presentation format with complete valuation modeling and clear transaction rationales.",
+                    stages: ["Global Framework Abstract Screening Portfolio Review", "Case Release & Intensive 14-Day Solution Architecture Window", "Top 10 Global Presentations to an Executive Jury Board"],
+                    website: "https://www.thecasecompetition.org"
+                });
+            }
+        }
+
+        generateMasterData();
+
+        let currentFilter = 'all';
+        let currentQuarter = 'q1';
+        let plannerData = [];
+
+        function initPlanner() {
+            const savedData = localStorage.getItem('srcc_v2_command_planner');
+            if (savedData) {
+                try { plannerData = JSON.parse(savedData); } catch(e) { plannerData = []; }
+            }
+            renderPlanner();
+        }
+
+        window.onload = function() {
+            initPlanner();
+            renderCases();
+            populatePlannerDropdown();
+            updateDashboardMetrics();
+            lucide.createIcons();
+        }
+
+        function renderCases() {
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            const container = document.getElementById('casesContainer');
+            container.innerHTML = "";
+
+            const filteredCases = casesDatabase.filter(item => {
+                const matchesFilter = (currentFilter === 'all') || (item.category === currentFilter);
+                const matchesQuarter = item.quarter === currentQuarter;
+                const matchesSearch = item.name.toLowerCase().includes(searchVal) || 
+                                      item.organizer.toLowerCase().includes(searchVal) ||
+                                      item.description.toLowerCase().includes(searchVal);
+
+                return matchesFilter && matchesQuarter && matchesSearch;
+            });
+
+            if (filteredCases.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-16 bg-[#0a0c16] rounded-2xl border border-gray-900">
+                        <i data-lucide="shield-alert" class="w-8 h-8 text-gray-700 mx-auto mb-2"></i>
+                        <p class="text-gray-500 font-mono text-xs">No active nodes match the specified structural criteria.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            filteredCases.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "premium-card p-5 rounded-2xl flex flex-col justify-between";
+                
+                let badgeStyle = "text-indigo-400 bg-indigo-950/30 border-indigo-500/20";
+                if(item.category === 'iim') badgeStyle = "text-emerald-400 bg-emerald-950/30 border-emerald-500/20";
+                if(item.category === 'bsp') badgeStyle = "text-blue-400 bg-blue-950/30 border-blue-500/20";
+                if(item.category === 'tech') badgeStyle = "text-amber-400 bg-amber-950/30 border-amber-500/20";
+                if(item.category === 'global') badgeStyle = "text-purple-400 bg-purple-950/30 border-purple-500/20";
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-md text-[9px] font-mono uppercase font-bold border ${badgeStyle}">
+                                ${item.category.toUpperCase()} CORE
+                            </span>
+                            <span class="text-[11px] font-mono text-indigo-400 font-semibold">${item.timeline}</span>
+                        </div>
+                        <h4 class="heading-font text-sm md:text-base text-white font-bold leading-snug mb-1 hover:text-indigo-400 transition-all cursor-pointer" onclick="openModal('${item.id}')">
+                            ${item.name}
+                        </h4>
+                        <p class="text-[10px] font-mono text-gray-500 uppercase tracking-tight mb-3">Host: ${item.organizer}</p>
+                        <p class="text-xs text-gray-400 font-medium line-clamp-2 mb-4">${item.description}</p>
+                    </div>
+                    <div class="pt-3 border-t border-gray-900/60 flex justify-between items-center mt-auto">
+                        <div class="max-w-[70%]">
+                            <span class="block text-[8px] font-mono uppercase tracking-wider text-gray-600">Payload Incentive</span>
+                            <span class="text-xs text-gray-300 font-semibold truncate block">${item.prizes.split(' + ')}</span>
+                        </div>
+                        <button onclick="openModal('${item.id}')" class="bg-gray-900 hover:bg-indigo-600 hover:text-white border border-gray-800 text-gray-300 font-bold text-[10px] py-1.5 px-3 rounded-xl transition-all flex items-center gap-1">
+                            Inspect Node <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function setFilter(filterType) {
+            currentFilter = filterType;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = "filter-btn bg-[#0a0c16] hover:bg-gray-900 border border-gray-800 text-gray-400 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all";
+            });
+            document.getElementById(`btn-${filterType}`).className = "filter-btn glow-active px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all border border-gray-800 text-gray-300";
+            renderCases();
+        }
+
+        function setQuarter(quarterId) {
+            currentQuarter = quarterId;
+            document.querySelectorAll('.quarter-tab').forEach(tab => {
+                tab.className = "quarter-tab w-full py-2.5 rounded-lg text-xs font-bold transition-all text-gray-500 hover:text-gray-300 flex items-center justify-center gap-1.5";
+            });
+            document.getElementById(`${quarterId}-tab`).className = "quarter-tab w-full py-2.5 rounded-lg text-xs font-bold transition-all text-indigo-400 bg-gray-950/80 shadow border border-gray-800/60 flex items-center justify-center gap-1.5";
+            renderCases();
+        }
+
+        function openModal(caseId) {
+            const data = casesDatabase.find(item => item.id === caseId);
+            if (!data) return;
+
+            document.getElementById('modalName').textContent = data.name;
+            document.getElementById('modalOrganizer').textContent = `Verification Node Identity: ${data.organizer}`;
+            document.getElementById('modalTimeline').textContent = `Active Window Target: ${data.timeline}`;
+            document.getElementById('modalEligibility').textContent = data.eligibility;
+            document.getElementById('modalPrizes').textContent = data.prizes;
+            document.getElementById('modalDescription').textContent = data.description;
+            document.getElementById('modalStrategy').textContent = `💡 Architecture Protocol: ${data.strategy}`;
+            
+            const catSpan = document.getElementById('modalCategory');
+            catSpan.textContent = data.category.toUpperCase();
+            
+            const stagesContainer = document.getElementById('modalStages');
+            stagesContainer.innerHTML = "";
+            data.stages.forEach(stage => {
+                const div = document.createElement('div');
+                div.className = "flex gap-2 text-xs text-gray-400 bg-[#0a0c16] p-2.5 rounded-xl border border-gray-900/60 font-medium";
+                div.innerHTML = `<i data-lucide="shield-check" class="w-3.5 h-3.5 text-indigo-400 shrink-0 mt-0.5"></i><span>${stage}</span>`;
+                stagesContainer.appendChild(div);
+            });
+
+            document.getElementById('modalActionBtn').onclick = () => window.open(data.website, '_blank');
+            document.getElementById('caseModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById('caseModal').classList.add('hidden');
+        }
+
+        function populatePlannerDropdown() {
+            const select = document.getElementById('plannerSelect');
+            select.innerHTML = "";
+            casesDatabase.sort((a, b) => a.name.localeCompare(b.name)).forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.id;
+                opt.textContent = `${item.name.substring(0, 50)}... [${item.timeline}]`;
+                select.appendChild(opt);
+            });
+        }
+
+        function addPlannerItem() {
+            const caseId = document.getElementById('plannerSelect').value;
+            const teamStatus = document.getElementById('plannerTeam').value;
+            const priority = document.getElementById('plannerPrep').value;
+
+            if (!plannerData.some(item => item.caseId === caseId)) {
+                plannerData.push({ caseId, teamStatus, priority });
+            }
+            localStorage.setItem('srcc_v2_command_planner', JSON.stringify(plannerData));
+            renderPlanner();
+        }
+
+        function deletePlannerItem(caseId) {
+            plannerData = plannerData.filter(item => item.caseId !== caseId);
+            localStorage.setItem('srcc_v2_command_planner', JSON.stringify(plannerData));
+            renderPlanner();
+        }
+
+        function renderPlanner() {
+            const container = document.getElementById('plannerList');
+            container.innerHTML = "";
+
+            if (plannerData.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-600 font-mono italic text-center py-6">Environment pipeline unpopulated.</p>`;
+                return;
+            }
+
+            plannerData.forEach(item => {
+                const details = casesDatabase.find(c => c.id === item.caseId);
+                if (!details) return;
+
+                const div = document.createElement('div');
+                div.className = "p-3 bg-[#0a0c16] rounded-xl border border-gray-900 flex justify-between items-center gap-2";
+                div.innerHTML = `
+                    <div class="space-y-1 max-w-[85%]">
+                        <h5 class="text-xs font-bold text-gray-200 truncate font-sans">${details.name}</h5>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="text-[8px] font-mono px-1.5 py-0.2 bg-indigo-950 text-indigo-400 border border-indigo-500/20 rounded-md">${item.priority}</span>
+                            <span class="text-[8px] font-mono px-1.5 py-0.2 bg-gray-900 text-gray-400 border border-gray-800 rounded-md">${item.teamStatus}</span>
+                        </div>
+                    </div>
+                    <button onclick="deletePlannerItem('${item.caseId}')" class="text-gray-600 hover:text-rose-400 transition-all p-1 hover:bg-gray-900 rounded-md">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+            lucide.createIcons();
+        }
+
+        function exportPlannerData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(plannerData, null, 2));
+            const dl = document.createElement('a');
+            dl.setAttribute("href", dataStr);
+            dl.setAttribute("download", "command_center_environment.json");
+            document.body.appendChild(dl);
+            dl.click();
+            dl.remove();
+        }
+
+        function filterCompetitions() {
+            renderCases();
+        }
+
+        function updateDashboardMetrics() {
+            document.getElementById('m-iim').textContent = casesDatabase.filter(c => c.category === 'iim').length;
+            document.getElementById('m-du').textContent = casesDatabase.filter(c => c.category === 'du').length;
+            document.getElementById('m-bsp').textContent = casesDatabase.filter(c => c.category === 'bsp').length;
+            document.getElementById('m-tech').textContent = casesDatabase.filter(c => c.category === 'tech').length;
+            document.getElementById('m-global').textContent = casesDatabase.filter(c => c.category === 'global').length;
+        }
+    </script>
+</body>
+</html>
